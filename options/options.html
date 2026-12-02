@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>净网 AdBlock · 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">净</span>
+      <div>
+        <div class="brand-name" data-i18n="appName">净网 AdBlock</div>
+        <div class="brand-sub" data-i18n="tagline">个性化广告拦截</div>
+      </div>
+    </div>
+    <button id="resetBtn" class="btn-danger-ghost" data-i18n="resetDefaults">恢复默认设置</button>
+  </header>
+
+  <main class="main">
+    <!-- 常规 -->
+    <section class="block">
+      <h1 data-i18n="general">常规</h1>
+      <p class="muted" data-i18n="generalDesc">总开关与默认拦截强度。</p>
+
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="row-title" data-i18n="enableExt">启用净网</div>
+            <div class="row-desc" data-i18n="enableExtDesc">关闭后所有拦截暂停，不影响规则配置。</div>
+          </div>
+          <button id="enabledToggle" class="switch" role="switch"><span class="knob"></span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-title" data-i18n="defaultIntensity">默认拦截强度</div>
+        <div class="seg" id="intensitySeg">
+          <button data-v="lenient" data-i18n="lenient">宽松</button>
+          <button data-v="balanced" data-i18n="balanced">均衡</button>
+          <button data-v="aggressive" data-i18n="aggressive">激进</button>
+        </div>
+        <div class="muted small" id="intensityDesc"></div>
+      </div>
+    </section>
+
+    <!-- 自定义规则 -->
+    <section class="block">
+      <h1 data-i18n="customRules">自定义规则</h1>
+      <p class="muted" data-i18n="customRulesDesc">追加你自己的拦截规则。URL 规则按子串匹配；CSS 选择器用于隐藏页面元素。</p>
+
+      <div class="card">
+        <div class="row-title" data-i18n="urlBlock">URL 拦截子串</div>
+        <div class="row-desc small muted" data-i18n="urlBlockDesc">例：doubleclick、tracker.example.com/px</div>
+        <div id="blockRulesList" class="rule-list"></div>
+        <div class="rule-add">
+          <input id="blockRuleInput" data-i18n-placeholder="urlBlockPlaceholder" placeholder="输入要拦截的 URL 子串…" />
+          <button id="blockRuleAdd" class="btn-primary" data-i18n="add">添加</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-title" data-i18n="hideSel">已隐藏元素</div>
+        <div class="row-desc small muted" data-i18n="hideSelDesc">手动添加的 CSS 选择器，以及通过「点选屏蔽」在页面上选中的元素。点击删除即可恢复显示。</div>
+        <div id="hideRulesList" class="rule-list"></div>
+        <div class="rule-add">
+          <input id="hideRuleInput" data-i18n-placeholder="hideSelPlaceholder" placeholder="输入 CSS 选择器…" />
+          <button id="hideRuleAdd" class="btn-primary" data-i18n="add">添加</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 白名单 -->
+    <section class="block">
+      <h1 data-i18n="whitelist">站点白名单</h1>
+      <p class="muted" data-i18n="whitelistDesc">白名单站点完全不拦截。支持主域名（例：example.com），自动覆盖其子域名。</p>
+      <div class="card">
+        <div id="whitelistList" class="rule-list"></div>
+        <div class="rule-add">
+          <input id="whitelistInput" data-i18n-placeholder="whitelistPlaceholder" placeholder="输入域名，例：example.com" />
+          <button id="whitelistAdd" class="btn-primary" data-i18n="add">添加</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 统计 -->
+    <section class="block">
+      <h1 data-i18n="stats">拦截统计</h1>
+      <p class="muted" data-i18n="statsDesc">累计数据来自扩展启动后的运行记录。</p>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-num" id="statReq">0</div>
+          <div class="stat-label" data-i18n="networkReq">网络请求拦截</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statEl">0</div>
+          <div class="stat-label" data-i18n="hiddenEl">页面元素隐藏</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statDomains">0</div>
+          <div class="stat-label" data-i18n="protectedSites">已守护站点</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-title" data-i18n="topSites">按站点排行 Top 20</div>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th data-i18n="colSite">站点</th>
+              <th data-i18n="colReq">网络请求</th>
+              <th data-i18n="colEl">元素</th>
+              <th data-i18n="colTotal">合计</th>
+            </tr>
+          </thead>
+          <tbody id="statsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 外观 -->
+    <section class="block">
+      <h1 data-i18n="appearance">外观</h1>
+      <p class="muted" data-i18n="appearanceDesc">切换语言、深浅主题与强调色。</p>
+
+      <div class="card">
+        <div class="row-title" data-i18n="language">语言 / Language</div>
+        <div class="seg" id="localeSeg">
+          <button data-v="zh-CN">简体中文</button>
+          <button data-v="en">English</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-title" data-i18n="themeMode">主题模式</div>
+        <div class="seg" id="themeSeg">
+          <button data-v="light" data-i18n="light">浅色</button>
+          <button data-v="dark" data-i18n="dark">深色</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-title" data-i18n="accent">强调色</div>
+        <div class="swatches" id="accentSwatches"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/i18n.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
