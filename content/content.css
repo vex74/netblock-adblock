@@ -1,3 +1,7 @@
+/* 净网 AdBlock · 静态基础样式
+ * 大部分隐藏规则由 content.js 根据当前强度档位动态注入，
+ * 这里只放最通用、低误伤的几条，避免广告元素在 document_start 之前闪现。
+ */
 ins.adsbygoogle,
 .insadsbygoogle,
 #google_ads_frame {
